@@ -48,6 +48,20 @@ If you start sdb without a program, use `load [program]` at the prompt. sdb stop
 - System calls: sdb sets `PTRACE_O_TRACESYSGOOD`, which marks system call stops. This separates them from breakpoint stops.
 - Patches and breakpoints: a patch can cover a breakpoint. sdb keeps the breakpoint and updates the byte that it restores later.
 
+## Test sessions
+
+The `tests` folder contains nine recorded sessions. Each `.in` file lists the commands, and the `.out` file with the same name contains the output of sdb. The part of the file name before the first hyphen is the name of the target program.
+
+The outputs are records of this implementation, not official answers. Stack addresses, some register values, and the load address of `soyorin` change between runs.
+
+The target programs are course material, so this repository does not include them. If you have them, put them in the current folder and replay a session:
+
+```bash
+./sdb ./rana < tests/rana-patch.in
+```
+
+The `hello-load` session starts sdb without a program.
+
 ## Limitations
 
 - sdb does not deliver signals to the target program.
