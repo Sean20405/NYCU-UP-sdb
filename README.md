@@ -67,3 +67,5 @@ The `hello-load` session starts sdb without a program.
 - sdb does not deliver signals to the target program.
 - sdb does not follow child processes or threads.
 - sdb does not pass arguments to the target program.
+- If a patch covers the breakpoint where the program is stopped, sdb restores the old byte at the next hit.
+- If the input ends before the target program terminates, sdb prints the prompt in an endless loop. Press Ctrl+C to stop it.
